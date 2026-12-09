@@ -59,11 +59,17 @@
 
     <div class="field{{ $errors->has('attachment') ? ' has-error' : '' }}">
       <label for="attachment">Attachment <span class="optional">(optional)</span></label>
-      <input type="file" id="attachment" name="attachment" accept=".jpg,.jpeg,.png,.gif,.webp,.pdf"@if ($errors->has('attachment')) aria-invalid="true" aria-describedby="attachment-error attachment-hint"@else aria-describedby="attachment-hint"@endif>
+      <input type="file" id="attachment" name="attachment" accept=".jpg,.jpeg,.png,.gif,.webp,.pdf" @disabled($maxUploadMb === null) @if ($errors->has('attachment')) aria-invalid="true" aria-describedby="attachment-error attachment-hint"@else aria-describedby="attachment-hint"@endif>
       @if ($errors->has('attachment'))
       <span class="error" id="attachment-error">{{ $errors->first('attachment') }}</span>
       @endif
-      <span class="hint" id="attachment-hint">JPG, PNG, GIF, WEBP or PDF, up to {{ config('timecapsule.max_upload_mb') }} MB.</span>
+      <span class="hint" id="attachment-hint">
+        @if ($maxUploadMb === null)
+          Attachments are temporarily unavailable. You can still seal a text-only capsule.
+        @else
+          JPG, PNG, GIF, WEBP or PDF, up to {{ $maxUploadMb }} MB.
+        @endif
+      </span>
     </div>
 
     <div class="field">

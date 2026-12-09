@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Env;
+
 /*
 |--------------------------------------------------------------------------
 | TimeCapsule settings
@@ -41,5 +43,7 @@ return [
     // Maximum attachment size in megabytes.
     // PHP's own limits (upload_max_filesize / post_max_size in php.ini) must be a bit larger.
     'max_upload_mb' => (int) env('MAX_UPLOAD_MB', 5),
+    // Parameter names are literal strings, including names like "null" that env() would coerce.
+    'upload_limit_parameter' => Env::getRepository()->get('TIMECAPSULE_UPLOAD_LIMIT_PARAMETER'),
 
 ];

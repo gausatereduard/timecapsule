@@ -24,7 +24,9 @@ services:
       QUEUE_CONNECTION: sync
       AUTH_ENABLED: ${AUTH_ENABLED:-true}
       MAIL_DELAY_SECONDS: ${MAIL_DELAY_SECONDS:-3}
-      MAX_UPLOAD_MB: 5
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-5}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-eu-central-1}
+      TIMECAPSULE_UPLOAD_LIMIT_PARAMETER: ${TIMECAPSULE_UPLOAD_LIMIT_PARAMETER:-}
       # UPLOAD_DIR not set = /var/www/html/storage/app/uploads (the "uploads" volume below)
     volumes:
       # Uploaded attachments are kept in a named volume.

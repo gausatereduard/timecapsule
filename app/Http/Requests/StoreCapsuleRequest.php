@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Services\CapsuleStorage;
+use App\Services\UploadLimit;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -113,7 +114,10 @@ class StoreCapsuleRequest extends FormRequest
             return 'Upload failed. Please try again.';
         }
 
-        $maxMb = config('timecapsule.max_upload_mb');
+        $maxMb = $this->maxUploadMb();
+        if ($maxMb === null) {
+            return 'Your attachment could not be accepted. Try again later or submit without a file.';
+        }
 
         // PHP itself rejects files above upload_max_filesize (php.ini) with UPLOAD_ERR_INI_SIZE.
         $tooBigForPhp = in_array($file->getError(), [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true);
@@ -134,6 +138,12 @@ class StoreCapsuleRequest extends FormRequest
         return null;
     }
 
+    private function maxUploadMb(): ?int
+    {
+        // Keep the same result (including an outage) when this request re-renders the form.
+        return once(fn () => app(UploadLimit::class)->megabytes());
+    }
+
     /**
      * Laravel's default is "redirect back". We re-render the form directly instead,
      * with the per-field errors and the values the user typed (a file cannot be kept).
@@ -143,6 +153,7 @@ class StoreCapsuleRequest extends FormRequest
         throw new HttpResponseException(response()->view('capsules.create', [
             'errors' => (new ViewErrorBag)->put('default', $validator->errors()),
             'values' => $this->except(['_token', 'attachment']),
+            'maxUploadMb' => $this->maxUploadMb(),
         ], 422));
     }
 }
