@@ -8,7 +8,7 @@
 
 ### Индивидуальная работа, вариант B. Лимит вложений в TimeCapsule
 
-В [TimeCapsule](https://github.com/gausatereduard/timecapsule) к капсуле можно прикрепить файл. Я вынес ограничение на его размер в AWS Systems Manager Parameter Store. Теперь я могу поменять лимит сразу для всех серверов приложения.
+В [TimeCapsule](https://github.com/gausatereduard/timecapsule) к капсуле можно прикрепить файл. Я вынес ограничение на его размер в AWS Systems Manager Parameter Store. Теперь у меня одна настройка для всех серверов приложения.
 
 ## B1. Проблема
 
