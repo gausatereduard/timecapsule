@@ -7,6 +7,7 @@ use App\Models\Capsule;
 use App\Services\CapsuleStorage;
 use App\Services\EventPublisher;
 use App\Services\Mailer;
+use App\Services\UploadLimit;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -32,9 +33,9 @@ class CapsuleController extends Controller
     }
 
     /** GET /capsules/new */
-    public function create(): View
+    public function create(UploadLimit $limit): View
     {
-        return view('capsules.create', ['values' => []]);
+        return view('capsules.create', ['values' => [], 'maxUploadMb' => $limit->megabytes()]);
     }
 
     /** POST /capsules — validation happens in StoreCapsuleRequest before we get here. */
